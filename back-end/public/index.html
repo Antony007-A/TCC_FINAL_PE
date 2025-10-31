@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Escola Estadual Paulo Egydio — Sistema Escolar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img src="img/logo-sp.png" alt="Logo Escola" class="brand-logo" />
+        <div class="brand-text">
+          <div class="school-name">E.E. Paulo Egydio</div>
+          <div class="school-sub">de Oliveira Carvalho — Vila Maria, SP</div>
+        </div>
+      </div>
+
+      <nav class="main-nav">
+        <a href="#home">HOME</a>
+        <a href="#sobre">SOBRE</a>
+        <a href="#cursos">CURSOS</a>
+        <a href="#calendario">CALENDÁRIO</a>
+        <a href="#report">REPORT</a>
+        <a href="#localizacao">LOCALIZAÇÃO</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <img src="img/home-banner.png" alt="Banner Escola" class="hero-banner" />
+    <div class="hero-overlay"></div>
+    <div class="hero-content container">
+      <h1>Escola Estadual Paulo Egydio</h1>
+      <p class="tagline">Educação técnica e cidadania — comunicação direta entre alunos e direção</p>
+      <a href="#cursos" class="btn btn-ghost">Ver Cursos</a>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section id="sobre" class="section section--light">
+    <div class="container center">
+      <h2>Sobre a Nossa Escola</h2>
+      <p class="lead">A Escola Estadual Paulo Egydio de Oliveira Carvalho é uma instituição dedicada à formação técnica e humana de seus alunos, oferecendo ensino de qualidade, inovação e infraestrutura moderna.</p>
+    </div>
+  </section>
+
+  <!-- CURSOS + CALENDÁRIO -->
+  <section id="cursos" class="section section--dark">
+    <div class="container center">
+      <h2>Nossos Cursos</h2>
+      <p class="muted">O que oferecemos</p>
+
+      <div class="courses-grid">
+        <div class="course"><div class="course-icon">💻</div><h4>Desenvolvimento de Sistemas</h4><p class="muted">Programação, banco de dados e tecnologia.</p></div>
+        <div class="course"><div class="course-icon">🚚</div><h4>Logística</h4><p class="muted">Gestão e controle de cadeias de suprimentos.</p></div>
+        <div class="course"><div class="course-icon">💊</div><h4>Farmácia</h4><p class="muted">Ciências biológicas e práticas laboratoriais.</p></div>
+        <div class="course"><div class="course-icon">🏨</div><h4>Hotelaria</h4><p class="muted">Gestão de hospitalidade e atendimento.</p></div>
+      </div>
+
+      <!-- CALENDÁRIO -->
+      <div id="calendario" class="calendar-wrap">
+        <h3>Calendário Escolar</h3>
+        <div class="calendar-card">
+          <div class="calendar-header">
+            <button id="prevMonth" class="cal-btn">&lt;</button>
+            <div id="calTitle" class="cal-title">Mês Ano</div>
+            <button id="nextMonth" class="cal-btn">&gt;</button>
+            <button id="btnToday" class="btn-small">Hoje</button>
+          </div>
+          <div id="calendarGrid" class="calendar-grid"></div>
+          <div class="events-panel">
+            <h4>Próximos Eventos</h4>
+            <div id="upcomingList" class="events-list">Nenhum evento futuro.</div>
+            <form id="addEventForm" class="event-form">
+              <input type="date" id="eventDate" required />
+              <input type="text" id="eventTitle" placeholder="Título do evento" required />
+              <button type="submit" class="btn btn-primary">Adicionar evento</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REPORT -->
+  <section id="report" class="section section--report">
+    <div class="container center">
+      <h2>Report de Sala</h2>
+      <p class="muted">Registre ocorrências por sala — a direção será notificada.</p>
+      <div class="report-card">
+        <form id="reportForm" class="report-form">
+          <label for="salaSelect">Selecione a sala</label>
+          <select id="salaSelect" required><option value="">-- Escolha a sala --</option></select>
+          <label for="nomeInput">Seu nome</label>
+          <input id="nomeInput" type="text" placeholder="Seu nome" required />
+          <label for="roleInput">Você é</label>
+          <select id="roleInput"><option>Aluno</option><option>Professor</option><option>Outro</option></select>
+          <label for="tipoInput">Tipo de ocorrência</label>
+          <select id="tipoInput" required>
+            <option value="">Selecione</option>
+            <option>Limpeza</option>
+            <option>Equipamento quebrado</option>
+            <option>Manutenção elétrica</option>
+            <option>Outro</option>
+          </select>
+          <label for="descInput">Descrição</label>
+          <textarea id="descInput" rows="4" placeholder="Descreva o problema..." required></textarea>
+          <div class="report-actions">
+            <button type="submit" class="btn btn-primary">Enviar Report</button>
+            <button type="button" id="btnClearReports" class="btn btn-ghost">Limpar reports (demo)</button>
+          </div>
+          <p id="reportMsg" class="muted" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCALIZAÇÃO -->
+  <section id="localizacao" class="section section--light">
+    <div class="container center">
+      <h2>Localização</h2>
+      <p class="muted">Escola Estadual Paulo Egydio de Oliveira Carvalho — Vila Maria, São Paulo - SP</p>
+      <div class="map-wrap">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3658.866713585517!2d-46.58136592386667!3d-23.50504736025839!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce5ed813cd0333%3A0xf15b582a14dba7d!2sEscola%20Estadual%20Paulo%20Egydio%20de%20Oliveira%20Carvalho!5e0!3m2!1spt-BR!2sbr!4v1730344601922!5m2!1spt-BR!2sbr"
+          frameborder="0" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container center">
+      <small>© Escola Estadual Paulo Egydio — Vila Maria, SP • Projeto TCC</small>
+    </div>
+  </footer>
+
+  <script src="scripts.js"></script>
+</body>
+</html>
